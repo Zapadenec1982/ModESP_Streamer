@@ -36,6 +36,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r tools/requirements.txt
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: webui/package-lock.json
+
+      - name: Install the web UI's packages (tools/tests/test_webui_*.py run its modules in node, and they import svelte)
+        run: npm ci --prefix webui --no-audit --no-fund
+
       - name: Generate the headers the C++ host build includes (what idf.py does at configure time)
         # components/modesp_core/include/modesp/{base_module,shared_state}.h include
         # generated/features_config.h and generated/state_meta.h; generated/ is not tracked.
