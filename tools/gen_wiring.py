@@ -662,10 +662,11 @@ def draw(lang: str):
 
     errors += [f"tie {rail}: no pin {p}" for rail, ps in TIES.items() for p in ps if p not in PIN]
 
+    title = L("ModESP Streamer: wiring", "ModESP Streamer: схема з'єднань")
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         "font-family=\"Roboto, 'Segoe UI', Arial, sans-serif\">",
-        f"<title>{escape(L('ModESP Streamer: wiring', "ModESP Streamer: схема з'єднань"))}</title>",
+        f"<title>{escape(title)}</title>",
         "<style>.net path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}"
         ".net:hover path{stroke-width:4.5}</style>",
         rect(0, 0, W, H, "#ffffff"),
